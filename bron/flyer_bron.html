@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrondGrip paaltools – infoflyer</title>
+<meta name="claude:search" content="Infoflyer van GrondGrip over de gratis paaltools-app voor de bouwplaats: hoogtemaatvoering, groutverbruik schroefinjectiepaal, GEF-lezer en Multiple GEF met kaart en A3-afdruk. Met link en QR-code naar de tool, een mailadres voor opmerkingen en een oproep om problemen op de bouw te melden. Blauw-oranje folder, leesbaar op telefoon en printbaar.">
+<style>
+:root{--b:#006699;--bd:#004466;--o:#FF9933;--ot:#B35900;--bl:#E6F0F5;--ol:#FFF3E6;--ink:#1d2730;--mut:#55636e;--bg:#fff;--card:#fff}
+:root[data-theme=dark]{--ink:#e8eef2;--mut:#a9b7c1;--bg:#0f1a22;--card:#16242e;--bl:#14303f;--ol:#3a2a17;--ot:#FFB066}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e8eef2;--mut:#a9b7c1;--bg:#0f1a22;--card:#16242e;--bl:#14303f;--ol:#3a2a17;--ot:#FFB066}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,"Liberation Sans",sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:4px solid var(--o)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+header img{height:46px;width:auto}
+header span{font-size:13px;color:#55636e;text-align:right}
+.hero{background:var(--b);color:#fff;padding:28px 0 30px}
+.hero h1{font-size:clamp(28px,7vw,44px);line-height:1.08;margin:0 0 12px}
+.hero p{margin:0 0 20px;font-size:17px;max-width:34em}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:8px;font-weight:700;font-size:18px;text-decoration:none;background:var(--o);color:#1d1d1d;border:0}
+.btn:focus-visible,.mail:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero small{display:block;margin-top:8px;font-size:14px;opacity:.9}
+.qr{background:#fff;border-radius:8px;padding:6px;width:118px;height:118px}
+.qr svg{width:100%;height:100%;display:block}
+h2{color:var(--b);font-size:24px;line-height:1.15;margin:30px 0 14px}
+:root[data-theme=dark] h2{color:#5fb3dd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#5fb3dd}}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.tools li{background:var(--bl);border-radius:8px;padding:14px 16px}
+.tools .wide{grid-column:1/-1}
+.tools .new{background:var(--ol);outline:2px solid var(--o);outline-offset:-2px}
+.tools b{display:block;font-size:17px;margin-bottom:4px;color:var(--ink)}
+.tools p{margin:0;font-size:15px;color:var(--mut)}
+.tools em{font-style:normal;font-size:14px;color:var(--ot);font-weight:700}
+.hs{margin:14px 0 0;padding:12px 16px;border:2px solid var(--b);border-radius:8px}
+.ask{background:var(--ol);border-top:4px solid var(--o);margin-top:30px;padding:6px 0 24px}
+.ask h2{margin-top:20px}
+.ask p{margin:0 0 12px}
+.ex{background:var(--card);border-radius:8px;padding:12px 14px;margin:0 0 16px;border:1px solid color-mix(in srgb,var(--o) 45%,transparent)}
+.mails{display:flex;flex-wrap:wrap;gap:10px}
+.mail{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:8px;background:var(--b);color:#fff;font-weight:700;text-decoration:none}
+.mail.alt{background:var(--card);color:var(--b);border:2px solid var(--b)}
+.addr{font-size:14px;color:var(--mut);margin-top:8px}
+footer{padding:18px 0 28px;font-size:13px;color:var(--mut)}
+footer img{height:22px;vertical-align:middle;margin-right:8px}
+@media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}.qr{display:none}.btn{width:100%}}
+@media print{
+ @page{size:A4;margin:0}
+ :root{--ink:#1d2730;--mut:#55636e;--bg:#fff;--card:#fff;--bl:#E6F0F5;--ol:#FFF3E6;--ot:#B35900}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:15px;zoom:.8}
+ h2{color:#006699!important}
+ .w{max-width:none;padding:0 16mm}
+ .qr{display:block!important;width:120px;height:120px}
+ .cta{grid-template-columns:minmax(0,1fr) auto!important}
+ .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .btn{width:auto!important}
+ header .w{padding-block:8mm 5mm}
+ .hero{padding:8mm 0}
+ h2{margin:16px 0 10px}
+ .ask{margin-top:18px}
+ .hero p{margin-bottom:12px}
+ .hs{margin:14px 0 0;padding:12px 16px;border:2px solid var(--b);border-radius:8px}
+.ask{padding-bottom:8mm}
+ footer{padding:6mm 0}
+}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="data:image/svg+xml;base64,__LOGO__" alt="GrondGrip"><span>Paaltools voor de bouwplaats</span></div></header>
+
+<section class="hero"><div class="w">
+ <h1>Paaltools: rekenhulpen voor de paalproductie, gewoon op je telefoon</h1>
+ <p>Maatvoering, afwijkingen melden, groutverbruik en sonderingen snel bij de hand op de bouwplaats. Geen installatie, geen account: open de link en zet hem op je beginscherm.</p>
+ <div class="cta">
+  <div>
+   <a class="btn" href="https://tools.palen.info" target="_blank" rel="noopener">Open de tool</a>
+   <small>tools.palen.info</small>
+  </div>
+  <div class="qr" aria-label="QR-code naar tools.palen.info">__QR__</div>
+ </div>
+</div></section>
+
+<div class="w">
+ <h2>Wat zit erin?</h2>
+ <ul class="tools">
+  <li><b>Hoogtemaatvoering</b><p>Van peil, piket en werkniveau naar paalkop en paalpunt in m NAP. Met paal- en boorlengte en een plaatje om te delen.</p></li>
+  <li class="new"><b>Afwijkingsmelding <em>· nieuw</em></b><p>Kies het type (15 soorten) en de urgentie: ter info, actie nodig of werk stil. Maak foto's: datum, tijd, adres en GPS komen er automatisch op. Versturen via mail of het deelmenu.</p></li>
+  <li><b>Groutverbruik schroefinjectiepaal</b><p>Verwacht verbruik per paal en aantal zakken, met keuze uit cement, Bruil GPM350 of Drymix C37.</p></li>
+  <li><b>GEF-lezer</b><p>Open een sondering (GEF) en zie direct qc, wrijvingsgetal, grondsoort en slappe of zwakke lagen.</p></li>
+  <li class="wide"><b>Multiple GEF <em>· op pc of laptop</em></b><p>Meerdere sonderingen op een kaart met panden en straten (PDOK), naast elkaar op NAP, en een overzicht op één A3 om af te drukken.</p></li>
+ </ul>
+ <p class="hs"><b>In je eigen huisstijl?</b> We kunnen de tools ook in de huisstijl van jouw bedrijf maken, met je eigen logo en kleuren.</p>
+</div>
+
+<section class="ask"><div class="w">
+ <h2>Wat loop jij tegenaan op de bouw?</h2>
+ <p>Mis je iets, klopt er iets niet of heb je een idee? Laat het weten. Ook andere dingen waar je op de bouw tegenaan loopt horen we graag: misschien komt er een tool voor.</p>
+ <p class="ex"><b>Zo ging het met de afwijkingsmelding:</b> een idee van de bouw, en nu zit hij in de app.</p>
+ <div class="mails">
+  <a class="mail" href="mailto:info@grondgrip.nl?subject=Paaltools%3A%20opmerking">Opmerking over de tool</a>
+  <a class="mail alt" href="mailto:info@grondgrip.nl?subject=Idee%20voor%20een%20bouwtool">Idee of probleem melden</a>
+ </div>
+ <p class="addr">Werkt de knop niet? Mail naar <b>info@grondgrip.nl</b></p>
+</div></section>
+
+<footer><div class="w"><img src="data:image/png;base64,__BM__" alt="">Gebruik op eigen verantwoordelijkheid. De tools zijn een hulpmiddel en vervangen geen berekening of controle volgens de geldende normen. GrondGrip BV · www.grondgrip.nl</div></footer>
+</body>
+</html>

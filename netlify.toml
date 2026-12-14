@@ -1,0 +1,17 @@
+# Statische site: geen build, publiceren vanuit de hoofdmap.
+[build]
+  publish = "."
+  command = ""
+
+# Bronbestanden niet publiek serveren.
+[[redirects]]
+  from = "/bron/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
