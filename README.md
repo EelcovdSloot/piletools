@@ -1,7 +1,7 @@
 # GrondGrip paaltools
 
 Mobiele webapp met rekenhulpen voor paalproductie op de bouwplaats
-(hoogtemaatvoering, groutverbruik schroefinjectiepaal, GEF-sonderingen, afwijkingsmelding).
+(hoogtemaatvoering, afwijkingsmelding, groutverbruik schroefinjectiepaal met deelbaar plaatje, GEF-sonderingen).
 
 Publieke link: https://tools.palen.info (Netlify-site `grondgriptools`).
 

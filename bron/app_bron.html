@@ -167,6 +167,8 @@ nav.tabs a:focus-visible{outline:2px solid var(--gg-oranje);outline-offset:-3px}
 @media(min-width:760px){.start-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.start-knop{grid-template-columns:52px minmax(0,1fr);align-content:start}.start-knop i{display:none}}
 nav.tabs{grid-template-columns:repeat(5,1fr)}
 .m-ernst{display:flex;gap:.4rem;margin:.2rem 0 .6rem;flex-wrap:wrap}.m-ernst label{flex:1 1 0;min-width:88px}.m-ernst input{position:absolute;opacity:0}.m-ernst span{display:block;text-align:center;padding:.55rem .3rem;border:2px solid var(--gg-blauw);border-radius:var(--gg-radius);font-weight:700;color:var(--gg-blauw);font-size:.9rem}.m-ernst input:checked+span{background:var(--gg-blauw);color:#fff}.m-ernst label:nth-child(3) input:checked+span{background:#C62828;border-color:#C62828}.m-ernst input:focus-visible+span{outline:2px solid var(--gg-oranje);outline-offset:2px}
+.link-klein{background:none;border:0;padding:.2rem 0;margin-top:.3rem;font:inherit;font-size:.8rem;color:var(--gg-blauw);text-decoration:underline;cursor:pointer}
+.g-pv{display:block;width:100%;height:auto;margin-top:.6rem;border:1px solid var(--lijn);border-radius:var(--gg-radius)}
 .m-blok{display:block;margin:.3rem 0 .6rem}.m-blok span{display:block;font-size:.9rem;margin-bottom:.2rem}.m-blok textarea,.m-blok input,.m-blok select{min-height:44px;background:#fff;color:inherit;font-size:16px;width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border:1px solid var(--lijn);border-radius:var(--gg-radius)}
 .m-foto{position:relative;overflow:hidden;cursor:pointer}.m-foto input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .m-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.4rem;margin-top:.5rem}.m-fotos figure{margin:0;position:relative}.m-fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--gg-radius);display:block}.m-fotos button{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1;cursor:pointer}
@@ -275,7 +277,7 @@ body.breed main{max-width:1500px}
     <summary>Gebruiksaanwijzing</summary>
     <ol class="uitleg">
       <li><b>Hoogtemaatvoering:</b> vul project, paalnummer, paalvorm (rond of vierkant) en diameter of zijde in. Standaard staat een avegaarpaal Ø350 mm klaar met peil NAP +1,00, piket peil +0,50, werkniveau peil -1,00, paalkop 0,50 m boven werkniveau en paalpunt NAP -10,00. Tik in de tekening op een onderstreepte maat om die te wijzigen; alle andere maten rekenen mee. Het piket wijzig je in de tekening of in de tabel. "Plaatje mailen" maakt een plaatje met de maatvoering en een link naar de tool.</li>
-      <li><b>Afwijkingsmelding:</b> kies het type en de urgentie, maak een foto en schrijf een korte toelichting. Datum, tijd, GPS, RD-co&ouml;rdinaten en adres komen er automatisch bij (sta locatie toe). Tik op <b>Verstuur met foto's</b> en kies Mail; het standaardadres is info@grondgrip.nl.</li>
+      <li><b>Afwijkingsmelding:</b> kies het type en de urgentie, maak een foto en schrijf een korte toelichting. Datum, tijd, GPS, RD-co&ouml;rdinaten en adres komen er automatisch bij (sta locatie toe). Vul bij Aan het e-mailadres van de ontvanger in, tik op <b>Verstuur met foto's</b> en kies Mail.</li>
       <li><b>Groutverbruik:</b> controleer het groutmengsel en de uitgangspunten (holle ruimte zand, groutlaag). Vul per paaltype aantal, puntdiameter, lengte in zand, buis en paallengte in. Voeg zo nodig paaltypes toe. Vul na de eerste palen het geregistreerde verbruik in om de holle ruimte te ijken.</li>
       <li><b>GEF-lezer:</b> kies een GEF-bestand op je telefoon. Je ziet q<sub>c</sub> en R<sub>f</sub> in m NAP, een indicatieve laagindeling en slappe (klei/veen) en zwakke lagen. Kopieer de lagentabel voor je notitie.</li>
       <li>Een melding met een <b>!</b> betekent: controleer je invoer.</li>
@@ -360,7 +362,7 @@ body.breed main{max-width:1500px}
         <label class="gg-veld"><span>Groutlaag om buis in cohesief</span> <input id="g_laag" type="number" inputmode="decimal" step="5"><span class="eenh">mm</span></label>
         <label class="chk"><input type="checkbox" id="g_vul"> Buisvulling meenemen</label>
         <label class="gg-veld"><span>Toeslag op totaal (optioneel)</span> <input id="g_toesl" type="number" inputmode="decimal" step="1"><span class="eenh">%</span></label>
-        <div class="knoppen no-print"><button class="gg-knop sec" id="g_reset">Standaardwaarden</button><button class="gg-knop" id="g_copy">Kopieer resultaat</button></div>
+        <div class="knoppen no-print"><button class="gg-knop sec" id="g_reset">Standaardwaarden</button><button class="gg-knop sec" id="g_copy">Kopieer tekst</button></div>
         <p class="sub" id="g_copied" style="margin:.4rem 0 0"></p>
       </div>
     </div>
@@ -375,6 +377,13 @@ body.breed main{max-width:1500px}
         <div id="g_terug"></div>
       </div>
       <div id="g_meld"></div>
+      <div class="gg-paneel no-print">
+        <h3>Uitvoer versturen</h3>
+        <label class="m-blok"><span>Project / werk (komt op het plaatje)</span><input id="g_proj" type="text" autocomplete="off"></label>
+        <div class="knoppen"><button class="gg-knop" id="g_deel">Deel plaatje</button><button class="gg-knop sec" id="g_save">Plaatje opslaan</button><button class="gg-knop sec" id="g_cimg">Kopieer plaatje</button><button class="gg-knop sec" id="g_mail">Open e-mail</button></div>
+        <p class="sub" id="g_expst" style="margin:.4rem 0 0"></p>
+        <img id="g_pv" class="g-pv" alt="Voorbeeld van het plaatje met het groutverbruik">
+      </div>
       <details class="gg-paneel">
         <summary>Rekenregels en aannames</summary>
         <div class="formule">Punt (zand): q<sub>p</sub> = &pi;/4 &middot; (D<sub>p</sub>&sup2; &minus; D<sub>b</sub>&sup2;) &middot; n &nbsp;[L/m], over lengte L<sub>zand</sub></div>
@@ -471,7 +480,7 @@ body.breed main{max-width:1500px}
       <div class="gg-paneel">
         <h3>Versturen</h3>
         <label class="m-blok"><span>Naam melder</span><input id="m_naam" type="text" autocomplete="name"></label>
-        <label class="m-blok"><span>Aan (e-mail)</span><input id="m_aan" type="email" inputmode="email" autocomplete="off"></label>
+        <label class="m-blok"><span>Aan (e-mail)</span><input id="m_aan" type="email" inputmode="email" autocomplete="email" placeholder="e-mailadres ontvanger"></label>
         <label class="m-blok"><span>CC (optioneel)</span><input id="m_cc" type="email" inputmode="email" autocomplete="off"></label>
         <div class="knoppen no-print">
           <button class="gg-knop" id="m_deel">Verstuur met foto's</button>
@@ -505,13 +514,13 @@ body.breed main{max-width:1500px}
     <div class="gg-paneel no-print">
       <label class="drop" id="ov_drop"><input type="file" id="ov_file" multiple accept=".gef,.GEF,.txt,.json,.geojson,text/plain,application/json"><b>Kies GEF-bestanden</b><br><span style="font-size:.85rem">of sleep ze hierheen (meerdere tegelijk); ook een BAG-bestand (.json)</span></label>
       <div class="knoppen" style="margin-top:.5rem">
-        <button class="gg-knop sec" id="ov_vb">Voorbeeldproject H07050</button>
         <button class="gg-knop sec" id="ov_alle">Alles selecteren</button>
         <button class="gg-knop sec" id="ov_geen">Selectie wissen</button>
         <button class="gg-knop sec" id="ov_wis">Alles verwijderen</button>
         <button class="gg-knop" id="ov_print">Afdrukken A3 / PDF</button>
       </div>
       <p class="sub" id="ov_status" style="margin:.5rem 0 0"></p>
+      <button type="button" class="link-klein" id="ov_vb">Voorbeeldproject H07050 laden</button>
     </div>
     <div class="gg-paneel">
       <h3>Sonderingen <span class="sub" id="ov_telling" style="font-weight:400"></span></h3>
@@ -540,7 +549,7 @@ body.breed main{max-width:1500px}
   <p class="disclaimer">Gebruik op eigen verantwoordelijkheid. De uitkomsten zijn indicatief; er kunnen geen rechten aan worden ontleend. Controleer resultaten altijd tegen het ontwerp en de geldende normen.</p>
 </section>
 
-<footer class="gg-voet" style="max-width:1100px;margin:1.5rem auto 0;padding:.6rem .7rem"><span>GrondGrip BV &middot; www.grondgrip.nl</span><span>Paaltools v2.3 &middot; eerste versie, ter controle</span></footer>
+<footer class="gg-voet" style="max-width:1100px;margin:1.5rem auto 0;padding:.6rem .7rem"><span>GrondGrip BV &middot; www.grondgrip.nl</span><span>Paaltools v2.4 &middot; eerste versie, ter controle</span></footer>
 </main>
 
 <div id="ov_a3" aria-hidden="true"></div>
@@ -1068,7 +1077,7 @@ const MTYPES=['Paalafwijking (positie of scheefstand)','Paal beschadigd of gebro
 const MD={fotos:[],pos:null,rd:null,tijd:new Date(),adresHand:false,klaar:false,dl:undefined,t:0};
 const MKEY='gg_melding_v1';
 function mWaarde(){return {type:$('m_type').value,ernst:(document.querySelector('input[name=m_ernst]:checked')||{}).value||'',proj:$('m_proj').value.trim(),paal:$('m_paal').value.trim(),toel:$('m_toel').value.trim(),adres:$('m_adres').value.trim(),naam:$('m_naam').value.trim(),aan:$('m_aan').value.trim(),cc:$('m_cc').value.trim()}}
-function mBewaar(){const v=mWaarde();store.set(MKEY,{naam:v.naam,aan:v.aan,cc:v.cc,proj:v.proj})}
+function mBewaar(){const v=mWaarde();store.set(MKEY,{naam:v.naam,aan:v.aan,cc:v.cc,proj:v.proj,v2:1})}
 const p2=n=>String(n).padStart(2,'0');
 function mDatum(d){return p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()}
 function mTijdTxt(d){return mDatum(d)+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
@@ -1144,7 +1153,7 @@ async function mSave(){const fs=await mBestanden();if(!fs.length){$('m_status').
 function mNieuw(){MD.fotos.forEach(f=>URL.revokeObjectURL(f.img.u));MD.fotos=[];$('m_toel').value='';$('m_paal').value='';$('m_type').selectedIndex=0;document.querySelector('input[name=m_ernst]').checked=true;MD.adresHand=false;$('m_adres').value='';MD.pos=null;MD.rd=null;$('m_status').textContent='';mFotosToon();mLocatie();mUpd()}
 (function(){
   $('m_type').innerHTML=MTYPES.map(t=>`<option>${esc(t)}</option>`).join('');
-  const b=store.get(MKEY)||{};$('m_naam').value=b.naam||'';$('m_aan').value=b.aan||'info@grondgrip.nl';$('m_cc').value=b.cc||'';$('m_proj').value=b.proj||'';
+  const b=store.get(MKEY)||{};$('m_naam').value=b.naam||'';$('m_aan').value=(b.aan&&!(b.aan==='info@grondgrip.nl'&&!b.v2))?b.aan:'';$('m_cc').value=b.cc||'';$('m_proj').value=b.proj||'';
   ['m_type','m_proj','m_paal','m_toel','m_naam','m_aan','m_cc'].forEach(id=>$(id).addEventListener('input',mUpd));
   document.querySelectorAll('input[name=m_ernst]').forEach(r=>r.addEventListener('change',mUpd));
   $('m_adres').addEventListener('input',()=>{MD.adresHand=true;mUpd()});
@@ -1242,6 +1251,58 @@ $('g_copy').addEventListener('click',()=>{const R=gTeken.R,m=gTeken.m;kopieer(['
  `Holle ruimte zand ${nl(G.n,2)}, groutlaag cohesief ${nl(G.laag,0)} mm, buisvulling ${G.vul?'ja':'nee'}${G.toesl?', toeslag '+nl(G.toesl,0)+'%':''}`].concat(G.types.map((t,i)=>{const r=R[i];return `Type ${TL[i]}: ${r.n} st, punt ${nl(t.dp,0)} mm over ${nl(r.lzand,2)} m, buis ${nl(t.db,1)}x${nl(t.t,1)}, L ${nl(t.lp,2)} m -> ${nl(r.V,0)} L/paal, ${nl(r.cem,0)} kg ${GPROD[G.prod].l}/paal, totaal ${nl(r.Vtot,0)} L, ${r.zak} zakken`}))
  .concat([`Totaal: ${nl(R.reduce((a,r)=>a+r.Vtot,0)/1000,2)} m3 grout, ${nl(R.reduce((a,r)=>a+r.ctot,0)/1000,2)} ton ${GPROD[G.prod].l}, ${R.reduce((a,r)=>a+r.zak,0)} zakken`,'Indicatieve berekening, de werkelijkheid kan afwijken.']).join('\n'),$('g_copied'))});
 gVul();gTeken();
+/* ---------- GROUT: uitvoer als plaatje ---------- */
+const GX={blob:null,t:0,dl:undefined};
+function gxNaam(){const d=new Date();return 'groutverbruik_'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'.png'}
+function gxLogo(){return new Promise(r=>{const e=document.querySelector('.gg-kop img');if(!e){r(null);return}const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=e.src})}
+function gxWrap(g,t,w){const out=[];let r='';t.split(' ').forEach(wd=>{const s=r?r+' '+wd:wd;if(g.measureText(s).width>w&&r){out.push(r);r=wd}else r=s});if(r)out.push(r);return out}
+async function gxMaak(){
+  const R=gTeken.R,m=gTeken.m;if(!R)return null;const P=GPROD[G.prod],proj=$('g_proj').value.trim(),d=new Date();
+  const W=900,M=20,font='Arial, Helvetica, sans-serif',tmp=document.createElement('canvas').getContext('2d');tmp.font='bold 12px '+font;const kol=[['Type',64],['Aantal',58],['Buis [mm]',100],['Punt Ø [mm]',92],['L paal [m]',78],['L zand [m]',78],['Grout/paal [L]',110],[GL()+'/paal [kg]',Math.max(122,tmp.measureText(GL()+'/paal [kg]').width+26)],['Totaal [L]',86],['Zakken',66]];
+  const sc=860/kol.reduce((a,k)=>a+k[1],0);kol.forEach(k=>k[1]*=sc);tmp.font='13px '+font;
+    const tekst=[`Mengsel per charge: ${nl(G.water,1)} L water + ${nl(m.mc,0)} kg ${P.n}${G.toe?' + '+nl(G.toe,1)+' L toeslag':''}; ${P.f} ${nl(m.wcf,3)}; soortelijk gewicht ${nl(m.rho,2)} kg/L.`,
+    `Uitgangspunten: holle ruimte zand n = ${nl(G.n,2)}; groutlaag om buis in cohesieve lagen ${nl(G.laag,0)} mm; buisvulling ${G.vul?'ja':'nee'}${G.toesl?'; toeslag '+nl(G.toesl,0)+'%':''}.`];
+  const regels=tekst.flatMap(t=>gxWrap(tmp,t,W-2*M));
+  const rh=26,yT=186,H=yT+rh*(R.length+2)+18+regels.length*19+62;
+  const c=document.createElement('canvas'),s=2;c.width=W*s;c.height=H*s;const g=c.getContext('2d');g.scale(s,s);
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  const lg=await gxLogo();let xT=M;if(lg){const h=44,w=h*(lg.naturalWidth||lg.width)/(lg.naturalHeight||lg.height||1);try{g.drawImage(lg,M,14,w,h)}catch(e){}xT=M+w+22}
+  g.fillStyle='#006699';g.font='bold 22px '+font;g.fillText('Groutverbruik schroefinjectiepaal',xT,36);
+  g.fillStyle='#5B6B73';g.font='14px '+font;g.fillText((proj?proj+' · ':'')+mDatum(d)+' · '+P.n,xT,58);
+  g.fillStyle='#FF9933';g.fillRect(0,72,W,4);
+  const Vt=R.reduce((a,r)=>a+r.Vtot,0),Ct=R.reduce((a,r)=>a+r.ctot,0),Zt=R.reduce((a,r)=>a+r.zak,0),Nt=R.reduce((a,r)=>a+r.n,0);
+  const tiles=[[`Totaal grout (${Nt} palen)`,nl(Vt/1000,2)+' m³'],[GL()+' totaal',nl(Ct/1000,2)+' ton'],[`Zakken à ${nl(G.zak,0)} kg`,nl(Zt,0)+' st']],tw=(W-2*M-24)/3;
+  tiles.forEach((t,i)=>{const x=M+i*(tw+12);g.fillStyle=i?'#E6F0F5':'#006699';g.fillRect(x,92,tw,72);g.fillStyle=i?'#004466':'#DCEBF3';g.font='13px '+font;g.fillText(t[0],x+12,113);g.fillStyle=i?'#006699':'#fff';g.font='bold 26px '+font;g.fillText(t[1],x+12,148)});
+  let x=M;g.fillStyle='#006699';g.fillRect(M,yT,W-2*M,rh);g.font='bold 12px '+font;g.fillStyle='#fff';kol.forEach((k,i)=>{g.textAlign=i?'right':'left';g.fillText(k[0],i?x+k[1]-6:x+6,yT+17);x+=k[1]});
+  const rij=(cel,y,vet,bg)=>{if(bg){g.fillStyle=bg;g.fillRect(M,y,W-2*M,rh)}let x=M;g.fillStyle='#1c2b33';g.font=(vet?'bold ':'')+'13px '+font;cel.forEach((v,i)=>{g.textAlign=i?'right':'left';g.fillText(v,i?x+kol[i][1]-6:x+6,y+17);x+=kol[i][1]})};
+  R.forEach((r,i)=>{const t=G.types[i];rij(['Type '+TL[i],nl(r.n,0),nl(t.db,1)+' x '+nl(t.t,1),nl(t.dp,0),nl(t.lp,2),nl(r.lzand,2),nl(r.V,0),nl(r.cem,0),nl(r.Vtot,0),nl(r.zak,0)],yT+rh*(i+1),false,i%2?'#F4F7F9':null)});
+  const yS=yT+rh*(R.length+1);g.strokeStyle='#006699';g.lineWidth=1;g.beginPath();g.moveTo(M,yS);g.lineTo(W-M,yS);g.stroke();
+  rij(['Totaal',nl(Nt,0),'','','','','',nl(Ct,0),nl(Vt,0),nl(Zt,0)],yS,true,'#E6F0F5');g.textAlign='left';
+  let y=yS+rh+26;g.fillStyle='#1c2b33';g.font='13px '+font;regels.forEach(t=>{g.fillText(t,M,y);y+=19});
+  g.fillStyle='#FF9933';g.fillRect(M,H-40,W-2*M,2);g.fillStyle='#5B6B73';g.font='11px '+font;
+  g.fillText('Indicatieve berekening (methode Groutverbruik 2023); de werkelijkheid kan afwijken.',M,H-20);g.textAlign='right';g.fillText('GrondGrip paaltools · tools.palen.info',W-M,H-20);g.textAlign='left';
+  return await new Promise(r=>c.toBlob(r,'image/png'));
+}
+function gxVernieuw(){clearTimeout(GX.t);GX.t=setTimeout(async()=>{try{GX.blob=await gxMaak();if(GX.blob){const o=$('g_pv').dataset.u;if(o)URL.revokeObjectURL(o);const u=URL.createObjectURL(GX.blob);$('g_pv').src=u;$('g_pv').dataset.u=u}}catch(e){$('g_expst').textContent='Plaatje maken mislukt: '+e.message}},400)}
+function gxTekst(){const R=gTeken.R,proj=$('g_proj').value.trim();const Vt=R.reduce((a,r)=>a+r.Vtot,0),Ct=R.reduce((a,r)=>a+r.ctot,0),Zt=R.reduce((a,r)=>a+r.zak,0);
+  return 'Groutverbruik schroefinjectiepaal'+(proj?' – '+proj:'')+'\n\nTotaal: '+nl(Vt/1000,2)+' m3 grout, '+nl(Ct/1000,2)+' ton '+GPROD[G.prod].l+', '+Zt+' zakken.\nZie het bijgevoegde plaatje voor de uitwerking per paaltype.\n\nTool: '+TOOL_URL_APP+'\n'}
+const TOOL_URL_APP='https://tools.palen.info';
+async function gxBestand(){if(!GX.blob){clearTimeout(GX.t);GX.blob=await gxMaak()}return new File([GX.blob],gxNaam(),{type:'image/png'})}
+(function(){
+  $('g_proj').value=store.get('gg_pt_grout_proj')||'';
+  $('g_proj').addEventListener('input',()=>{store.set('gg_pt_grout_proj',$('g_proj').value);gxVernieuw()});
+  $('t-grout').addEventListener('input',e=>{if(e.target.id!=='g_proj')gxVernieuw()});$('t-grout').addEventListener('change',gxVernieuw);$('t-grout').addEventListener('click',e=>{if(e.target.closest('[data-del],#g_add,#g_reset'))gxVernieuw()});
+  $('g_deel').addEventListener('click',async()=>{const f=await gxBestand();let kan=!!navigator.share;try{if(kan&&navigator.canShare)kan=navigator.canShare({files:[f]})}catch(e){kan=false}
+    if(!kan){$('g_expst').textContent='Delen kan hier niet. Gebruik Plaatje opslaan of Kopieer plaatje, en daarna Open e-mail.';return}
+    try{await navigator.share({files:[f],title:'Groutverbruik',text:gxTekst()});$('g_expst').textContent='Gedeeld.'}catch(e){$('g_expst').textContent=e&&e.name==='AbortError'?'Delen geannuleerd.':'Delen mislukt; probeer nog eens of gebruik Plaatje opslaan.'}});
+  $('g_save').addEventListener('click',async()=>{const f=await gxBestand();
+    if(GX.dl===undefined&&window.claude&&window.claude.use){try{GX.dl=await window.claude.use('downloads')}catch(e){GX.dl=null}}
+    try{if(GX.dl){await GX.dl.save({filename:f.name,data:f})}else{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}$('g_expst').textContent='Plaatje opgeslagen: '+f.name}catch(e){$('g_expst').textContent='Opslaan is hier niet gelukt; gebruik Kopieer plaatje.'}});
+  $('g_cimg').addEventListener('click',async()=>{const f=await gxBestand();try{await navigator.clipboard.write([new ClipboardItem({'image/png':f})]);$('g_expst').textContent='Plaatje gekopieerd; plak het in de e-mail.'}catch(e){$('g_expst').textContent='Kopiëren van het plaatje is hier niet toegestaan. Houd het plaatje hieronder ingedrukt (of rechtermuisknop) en kies Kopiëren.'}});
+  $('g_mail').addEventListener('click',()=>{const proj=$('g_proj').value.trim(),a=document.createElement('a');a.href='mailto:?subject='+encodeURIComponent('Groutverbruik'+(proj?' – '+proj:''))+'&body='+encodeURIComponent(gxTekst());a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();$('g_expst').textContent='E-mail geopend. Voeg het opgeslagen of gekopieerde plaatje toe.'});
+  gxVernieuw();
+})();
+
 
 /* ---------- GEF ---------- */
 const ZONES=[{z:7,max:1.31,n:'Grindhoudend tot vast zand',c:'#E8C26A'},{z:6,max:2.05,n:'Zand',c:'#F3DC8C'},{z:5,max:2.60,n:'Zandmengsel',c:'#D9CF9C'},{z:4,max:2.95,n:'Siltmengsel',c:'#A9C3A0'},{z:3,max:3.60,n:'Klei',c:'#7FA8B8'},{z:2,max:99,n:'Veen / organisch',c:'#8B6B4A'}];
