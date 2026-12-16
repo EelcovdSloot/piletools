@@ -10,8 +10,18 @@
   status = 404
   force = true
 
+# Instructie en snippet voor WordPress niet publiek serveren.
+[[redirects]]
+  from = "/wordpress/*"
+  to = "/"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    # Insluiten in een andere website (WordPress-iframe) toestaan. Geen X-Frame-Options zetten.
+    # Alleen eigen sites toestaan? Vervang * door bv. "https://www.grondgrip.nl https://palen.info".
+    Content-Security-Policy = "frame-ancestors *"
