@@ -15,6 +15,7 @@ Publieke link: https://tools.palen.info (Netlify-site `grondgriptools`).
 | `flyer/paaltools_flyer_A4.pdf` | Flyer A4 voor afdrukken |
 | `flyer/paaltools_flyer_telefoon.png` | Flyer als telefoonplaatje |
 | `bron/` | Bronbestanden met placeholders, worden niet gepubliceerd |
+| `wordpress/` | Snippet en instructie om de app in een WordPress-pagina in te sluiten (niet gepubliceerd) |
 
 ## Publiceren
 

@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="GG paaltools">
 <title>GrondGrip paaltools</title>
 <meta name="claude:search" content="Telefoonapp met drie paaltools voor het funderingswerk: hoogtemaatvoering, een calculator voor het verwachte groutverbruik van een schroefinjectiepaal en een lezer voor GEF-sonderingsbestanden met grafiek en indicatieve laagindeling. Blauwe kopbalk, tabbalk onderin, invoervelden en resultaattegels. Ook wel paal-app, sondeerviewer of grout calculator.">
+<script>try{if(window.top!==window.self)document.documentElement.classList.add('ingesloten')}catch(e){document.documentElement.classList.add('ingesloten')}</script>
 <style>
 /*__GG_CSS__*/
 :root{color-scheme:light dark}
@@ -236,11 +237,30 @@ body.breed main{max-width:1500px}
  #ov_a3 .a3-tab{width:100%;font-size:8pt;border-collapse:collapse}#ov_a3 .a3-tab th,#ov_a3 .a3-tab td{padding:1mm 1.5mm;vertical-align:top}
  #ov_a3 .a3-voet{font-size:7pt;color:#5B6B73;margin-top:2mm}}
 @media print{body.breed main{max-width:none}#t-overzicht .ov-midden{grid-template-columns:1fr 1fr}#t-overzicht .gg-paneel{break-inside:avoid}}
+/* ingesloten in een andere website (iframe, bv. WordPress) */
+.gg-los{display:none}
+.ingesloten .gg-los{display:inline-flex;align-items:center;gap:.3rem;margin-left:auto;margin-right:-.4rem;min-height:36px;padding:0 .6rem;border:1px solid var(--gg-oranje);border-radius:var(--gg-radius);color:#006699;background:#fff;font:700 .8rem var(--gg-font);text-decoration:none;white-space:nowrap}
+.ingesloten .gg-los:hover{background:var(--gg-oranje-licht)}
+.ingesloten .gg-los svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
+@media(max-width:420px){.ingesloten .gg-los span{display:none}}
+.ingesloten #st_thuis{display:none}
+/* hoogte automatisch (WordPress-snippet stuurt het zichtbare deel door) */
+.autohoogte .gg-kop{position:relative;height:auto}
+.autohoogte nav.tabs{position:relative;top:auto;bottom:auto}
+.autohoogte body{padding-bottom:0}
+.autohoogte main{padding-top:.8rem}
+.autohoogte body.typing nav.tabs{display:grid}
+/* iframe scrolt zelf niet: 'fixed' = documentpositie, dus naar het zichtbare deel (--vt) schuiven */
+.autohoogte #dlg{top:var(--vt,0px);bottom:auto;height:var(--vh,100vh)}
+.autohoogte #edbar{top:var(--vt,0px)}
+.autohoogte #ed.sheet{top:calc(var(--vt,0px) + 2.6rem)}
+.autohoogte .kol,.autohoogte #t-maatvoering #drawcol{position:static}
 </style>
 </head>
 <body>
 <header class="gg-kop">
   <a href="#start" aria-label="Naar start"><img src="__GG_LOGO__" alt="GrondGrip - geotechniek in een breder perspectief"></a>
+  <a class="gg-los" id="gg_los" href="https://tools.palen.info/" target="_blank" rel="noopener" title="Open de paaltools los in een nieuw venster"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span>Volledig scherm</span></a>
   <div class="meta"><b>Paaltools</b><br><span id="kopsub">veld-app</span></div>
 </header>
 
@@ -265,7 +285,7 @@ body.breed main{max-width:1500px}
     <p class="sub" id="st_copied" style="margin:.3rem 0 0"></p>
     <p class="sub" style="margin:.3rem 0 0">Of mail hem: <a id="st_mail" href="#" target="_blank" rel="noopener">open e-mail met link</a>.</p>
   </div>
-  <details class="gg-paneel">
+  <details class="gg-paneel" id="st_thuis">
     <summary>App op je telefoon zetten</summary>
     <ol class="uitleg">
       <li><b>iPhone (Safari):</b> open de link, tik op het deelicoon (vierkant met pijl omhoog) en kies <b>Zet op beginscherm</b>.</li>
@@ -549,7 +569,7 @@ body.breed main{max-width:1500px}
   <p class="disclaimer">Gebruik op eigen verantwoordelijkheid. De uitkomsten zijn indicatief; er kunnen geen rechten aan worden ontleend. Controleer resultaten altijd tegen het ontwerp en de geldende normen.</p>
 </section>
 
-<footer class="gg-voet" style="max-width:1100px;margin:1.5rem auto 0;padding:.6rem .7rem"><span>GrondGrip BV &middot; www.grondgrip.nl</span><span>Paaltools v2.4 &middot; eerste versie, ter controle</span></footer>
+<footer class="gg-voet" style="max-width:1100px;margin:1.5rem auto 0;padding:.6rem .7rem"><span>GrondGrip BV &middot; www.grondgrip.nl</span><span>Paaltools v2.5 &middot; eerste versie, ter controle</span></footer>
 </main>
 
 <div id="ov_a3" aria-hidden="true"></div>
@@ -1630,6 +1650,25 @@ document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.active
  $('st_mail').href='mailto:?subject='+encodeURIComponent('GrondGrip paaltools')+'&body='+encodeURIComponent('Paaltools van GrondGrip (maatvoering, groutverbruik, GEF-lezer):\n'+APP+'\n\nOp je telefoon: open de link en kies "Zet op beginscherm" (iPhone) of "Toevoegen aan startscherm" (Android).');
  $('st_copy').addEventListener('click',()=>kopieer(APP,$('st_copied')));
  $('st_url').addEventListener('focus',e=>e.target.select());}
+/* ingesloten in een andere website (WordPress-iframe): hoogte doorgeven, tabbalk boven, overlays in beeld */
+if(document.documentElement.classList.contains('ingesloten')){
+ const R=document.documentElement,P=window.parent,LOS='https://tools.palen.info/';
+ const stuur=m=>{try{P.postMessage(Object.assign({bron:'gg-paaltools'},m),'*')}catch(e){}};
+ const los=()=>{const t=location.hash.slice(1);$('gg_los').href=LOS+(t&&t!=='start'?'#'+t:'')};
+ let laatst=0;
+ const hoogte=()=>{let b=0;['header.gg-kop','nav.tabs','main'].forEach(q=>{const e=document.querySelector(q);if(e){const r=e.getBoundingClientRect();b=Math.max(b,r.bottom+scrollY)}});return Math.ceil(b+(parseFloat(getComputedStyle(document.body).paddingBottom)||0)+12)};
+ const meld=()=>{const h=hoogte();if(Math.abs(h-laatst)>2){laatst=h;stuur({type:'gg-paaltools-hoogte',h})}};
+ const ro=new ResizeObserver(meld);ro.observe(document.body);ro.observe(document.querySelector('main'));
+ addEventListener('load',meld);
+ addEventListener('message',e=>{
+  if(e.source!==P)return;const d=e.data||{};if(d.type!=='gg-paaltools-viewport')return;
+  if(!R.classList.contains('autohoogte')){R.classList.add('autohoogte');document.querySelector('header.gg-kop').after(document.querySelector('nav.tabs'))}
+  const vh=Math.max(200,Math.min(+d.h||innerHeight,innerHeight)),vt=Math.max(0,Math.min(+d.top||0,innerHeight-vh));
+  R.style.setProperty('--vt',vt+'px');R.style.setProperty('--vh',vh+'px');meld();
+ });
+ addEventListener('hashchange',()=>{los();stuur({type:'gg-paaltools-naar',y:0});setTimeout(meld,50)});
+ los();stuur({type:'gg-paaltools-hallo'});meld();
+}
 toon();
 }
 </script>
